@@ -1,11 +1,12 @@
-package ru.netology.service;
+package server.service;
 
-import ru.netology.exception.NotFoundException;
-import ru.netology.model.Post;
-import ru.netology.repository.PostRepository;
-
+import server.domain.Post;
+import server.repository.PostRepository;
+import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
+@Service
 public class PostService {
     private final PostRepository repository;
 
@@ -17,8 +18,8 @@ public class PostService {
         return repository.all();
     }
 
-    public Post getById(long id) {
-        return repository.getById(id).orElseThrow(NotFoundException::new);
+    public Optional<Post> getById(long id) {
+        return repository.getById(id);
     }
 
     public Post save(Post post) {
@@ -29,4 +30,3 @@ public class PostService {
         repository.removeById(id);
     }
 }
-
