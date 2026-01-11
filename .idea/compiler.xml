@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="servlets" />
+        <module name="spring-di-app" />
       </profile>
     </annotationProcessing>
   </component>
